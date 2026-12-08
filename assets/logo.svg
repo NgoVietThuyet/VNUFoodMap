@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" fill="none" role="img" aria-label="VNU FoodMap Logo">
+  <defs>
+    <linearGradient id="pinGrad" x1="10" y1="4" x2="54" y2="60" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#0B3D91"/>
+      <stop offset="100%" stop-color="#1E56C5"/>
+    </linearGradient>
+    <linearGradient id="accentGrad" x1="16" y1="24" x2="48" y2="42" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FF6B2B"/>
+      <stop offset="100%" stop-color="#F59E0B"/>
+    </linearGradient>
+  </defs>
+  <!-- Map Pin Outer Shape -->
+  <path d="M32 4C18.745 4 8 14.745 8 28c0 15.2 19.2 29.8 22.4 32.1a2.7 2.7 0 0 0 3.2 0C36.8 57.8 56 43.2 56 28 56 14.745 45.255 4 32 4Z" fill="url(#pinGrad)"/>
+  <!-- Inner White Circle -->
+  <circle cx="32" cy="27" r="17.5" fill="#FFFFFF"/>
+  <!-- Chopsticks -->
+  <path d="M29 14.5L44.5 22.5" stroke="#0B3D91" stroke-width="2.4" stroke-linecap="round"/>
+  <path d="M26 17.5L43.5 24.5" stroke="#FF6B2B" stroke-width="2.4" stroke-linecap="round"/>
+  <!-- Steam lines -->
+  <path d="M23 19.5c0-1.5 1.2-2.2 1.2-3.5" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+  <path d="M27.5 18.5c0-1.4 1.1-2 1.1-3.2" stroke="#F59E0B" stroke-width="1.8" stroke-linecap="round"/>
+  <!-- Pho / Noodle Bowl -->
+  <path d="M18.5 27.5h27a0 0 0 0 1 0 0c0 7.456-6.044 13.5-13.5 13.5S18.5 34.956 18.5 27.5a0 0 0 0 1 0 0Z" fill="url(#accentGrad)"/>
+  <!-- Bowl Rim & Base -->
+  <rect x="17" y="25.8" width="30" height="3.2" rx="1.6" fill="#0B3D91"/>
+  <path d="M26.5 40.5h11a1.5 1.5 0 0 1 0 3h-11a1.5 1.5 0 0 1 0-3Z" fill="#0B3D91"/>
+  <!-- Bowl Highlight -->
+  <path d="M22.5 31.5c1.1 3.2 3.4 5.3 6.5 6" stroke="#FFFFFF" stroke-width="1.8" stroke-linecap="round" opacity="0.75"/>
+</svg>

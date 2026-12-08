@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="VNU FoodMap - Bản đồ ẩm thực được kiểm chứng 100% bởi sinh viên ĐHNN - ĐHQGHN (The Foodiez - Nhóm 88). Chốt đơn quán ăn quanh ULIS trong 3 phút, chuẩn ví sinh viên!">
+  <title>VNU FoodMap — Tan học ăn gì quanh ULIS? Chốt đơn trong 3 phút!</title>
+  <link rel="icon" type="image/svg+xml" href="assets/logo.svg">
+
+  <!-- Google Fonts: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+  <!-- Leaflet CSS for Interactive Mini-Map -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <!-- ================= 1. STICKY HEADER ================= -->
+  <header class="site-header" id="top">
+    <div class="container header-inner">
+      <a href="#top" class="brand" aria-label="VNU FoodMap Trang chủ">
+        <img src="assets/logo.svg" alt="Logo VNU FoodMap" class="brand-logo" width="40" height="40">
+        <div class="brand-text">
+          <span class="brand-name">VNU <strong>FoodMap</strong></span>
+          <span class="brand-tagline">The Foodiez · ULIS</span>
+        </div>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Điều hướng chính">
+        <a href="#benefits">Lợi ích</a>
+        <a href="#directory">Bản đồ quán ruột</a>
+        <a href="#wheel">Vòng quay nhân phẩm</a>
+        <a href="#content-hub">Góc ngõ ngách</a>
+        <a href="#interactive-map">Bản đồ số</a>
+        <a href="#community">Đề xuất quán mới</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="#wheel" class="btn btn-accent btn-sm header-cta">Quay món ngay 🎲</a>
+        <button class="hamburger" id="mobileMenuBtn" aria-label="Mở menu" aria-expanded="false" aria-controls="mobileNav">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav class="nav-mobile" id="mobileNav" aria-label="Menu di động" hidden>
+      <a href="#benefits">Lợi ích nổi bật</a>
+      <a href="#directory">Bản đồ quán ruột</a>
+      <a href="#wheel">Vòng quay nhân phẩm 🎲</a>
+      <a href="#content-hub">Góc ngõ ngách & Video</a>
+      <a href="#interactive-map">Bản đồ số tương tác</a>
+      <a href="#reviews">Đánh giá sinh viên</a>
+      <a href="#community">Đăng ký & Đề xuất quán</a>
+      <a href="#contact">Liên hệ The Foodiez</a>
+    </nav>
+  </header>
+
+  <main>
+    <!-- ================= 2. HERO SECTION ================= -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="hero-badge">
+            <span class="pulse-dot"></span>
+            <span>Kiểm chứng 100% bởi sinh viên ĐHNN – ĐHQGHN</span>
+          </div>
+
+          <h1 class="hero-title">
+            Tan học ăn gì quanh <span class="text-primary">ULIS</span>?<br>
+            Chốt đơn trong <span class="text-accent">3 phút</span>, chuẩn ví sinh viên!
+          </h1>
+
+          <p class="hero-subtitle">
+            Bản đồ ẩm thực được khảo sát thực địa bởi <strong>The Foodiez – Nhóm 88</strong>.
+            Minh bạch giá từ 12k–25k, cảnh báo giờ cao điểm, review trung thực ưu – nhược điểm, không lo lạc "mê cung" ngõ 130 Xuân Thủy &amp; Trần Quốc Hoàn.
+          </p>
+
+          <!-- Quick Search Bar -->
+          <form class="hero-search" id="heroSearchForm" role="search">
+            <div class="search-input-wrap">
+              <svg class="search-icon" viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                <circle cx="11" cy="11" r="8"></circle>
+                <line x1="21" y1="21" x2="16.65" y2="16.65"></line>
+              </svg>
+              <input
+                type="search"
+                id="heroSearchInput"
+                placeholder="Nhập tên món hoặc quán (VD: Bún bò, Mì cay, Bánh mì...)"
+                aria-label="Tìm kiếm món ăn hoặc quán ăn"
+              >
+            </div>
+            <button type="submit" class="btn btn-primary">Tìm quán ngay</button>
+          </form>
+
+          <!-- Quick Tags -->
+          <div class="quick-tags" aria-label="Từ khóa tìm nhanh">
+            <span class="quick-tags-label">Chọn nhanh:</span>
+            <button type="button" class="tag-pill" data-quick-tag="duoi-30k">#Dưới30k</button>
+            <button type="button" class="tag-pill" data-quick-tag="co-dieu-hoa">#CóĐiềuHòa</button>
+            <button type="button" class="tag-pill" data-quick-tag="ngo-130">#Ngõ130XuânThủy</button>
+            <button type="button" class="tag-pill" data-quick-tag="di-nhom">#ĐiNhómĐông</button>
+            <button type="button" class="tag-pill" data-quick-tag="phuc-vu-nhanh">#PhụcVụNhanh</button>
+          </div>
+
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>14+</strong>
+              <span>Quán khảo sát thực địa</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>&lt; 3 phút</strong>
+              <span>Thời gian chốt quán</span>
+            </div>
+            <div class="stat-divider"></div>
+            <div class="stat-item">
+              <strong>100%</strong>
+              <span>Minh bạch giá &amp; vệ sinh</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- Hero Visual: Stylized ULIS Map Illustration -->
+        <div class="hero-visual" aria-hidden="true">
+          <div class="map-illustration-card">
+            <div class="map-card-header">
+              <span class="map-status"><span class="status-dot"></span> Khu vực ĐHNN · Xuân Thủy · Trần Quốc Hoàn</span>
+              <span class="db-badge" id="dbStatusBadge">Google Sheets Ready</span>
+            </div>
+
+            <div class="stylized-map">
+              <!-- Roads -->
+              <div class="road road-xuan-thuy"><span>Đ. Xuân Thủy</span></div>
+              <div class="road road-tqh"><span>P. Trần Quốc Hoàn</span></div>
+              <div class="road road-ngo-130"><span>Ngõ 130</span></div>
+              <div class="road road-pvd"><span>Đ. Phạm Văn Đồng</span></div>
+
+              <!-- Campus Landmark -->
+              <div class="campus-pin">
+                <div class="campus-icon">🎓</div>
+                <div>
+                  <strong>ULIS – ĐHNN</strong>
+                  <small>Cổng A1 · KTX Ngoại Ngữ</small>
+                </div>
+              </div>
+
+              <!-- Floating Food Pins -->
+              <div class="food-pin pin-1">
+                <span class="pin-emoji">🍜</span>
+                <span class="pin-label">Bún bò Huế · 35k</span>
+              </div>
+              <div class="food-pin pin-2">
+                <span class="pin-emoji">🌶️</span>
+                <span class="pin-label">Mì cay · 45k</span>
+              </div>
+              <div class="food-pin pin-3">
+                <span class="pin-emoji">🥖</span>
+                <span class="pin-label">Bánh mì · 12k</span>
+              </div>
+              <div class="food-pin pin-4">
+                <span class="pin-emoji">🍧</span>
+                <span class="pin-label">Chè Trang · 25k</span>
+              </div>
+              <div class="food-pin pin-5">
+                <span class="pin-emoji">🍩</span>
+                <span class="pin-label">June Donuts · 26k</span>
+              </div>
+            </div>
+
+            <div class="map-card-footer">
+              <div class="mini-tip">
+                <span class="mini-tip-icon">⚡</span>
+                <span>Mẹo K60: Dùng <strong>Vòng quay nhân phẩm</strong> khi cả nhóm không biết ăn gì!</span>
+              </div>
+              <a href="#interactive-map" class="mini-link">Mở bản đồ thật →</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 3. BENEFITS SECTION (Tiêu chí #3) ================= -->
+    <section class="section section-alt" id="benefits">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Giá trị cốt lõi</span>
+          <h2 class="section-title">Tại sao sinh viên VNU nên dùng VNU FoodMap?</h2>
+          <p class="section-desc">
+            Giải quyết triệt để 4 nỗi đau quen thuộc mỗi giờ tan ca: mất 30 phút chọn quán, sợ hớ giá, chờ đồ ăn quá lâu và lạc trong mê cung ngõ nhỏ.
+          </p>
+        </div>
+
+        <div class="benefits-grid">
+          <article class="benefit-card">
+            <div class="benefit-icon icon-blue">⏱️</div>
+            <h3>Rút ngắn thời gian chọn quán</h3>
+            <p>Thay vì tranh cãi 20–30 phút câu hỏi "Hôm nay ăn gì?", bộ lọc thông minh và vòng quay giúp bạn chốt kèo dưới 3 phút.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon icon-orange">💸</div>
+            <h3>Minh bạch giá chuẩn ví sinh viên</h3>
+            <p>Hiển thị rõ khoảng giá Min – Max từ 7k đến >50k. Dễ dàng lọc ngay quán ăn ngon – bổ – rẻ cho những ngày cuối tháng.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon icon-green">🛡️</div>
+            <h3>Review 2 chiều &amp; Kiểm chứng vệ sinh</h3>
+            <p>Mọi quán đều được The Foodiez khảo sát thực tế: nêu rõ cả điểm mạnh, điểm yếu và mức độ vệ sinh — không PR lố.</p>
+          </article>
+
+          <article class="benefit-card">
+            <div class="benefit-icon icon-yellow">🧭</div>
+            <h3>Cảnh báo giờ cao điểm &amp; Chỉ đường chuẩn</h3>
+            <p>Biết trước khung giờ quán quá tải để né cảnh đợi lâu, kèm link Google Maps chính xác tận cửa các quán núp ngõ 130, 215, 243.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 4. SMART FILTER & DIRECTORY ================= -->
+    <section class="section" id="directory">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Trái tim của VNU FoodMap</span>
+            <h2 class="section-title">Bộ Lọc Thông Minh &amp; Danh Sách Quán Ruột</h2>
+            <p class="section-desc">Dữ liệu đồng bộ trực tiếp từ Google Sheets — cập nhật nhanh chóng bởi cộng đồng sinh viên ULIS.</p>
+          </div>
+          <div class="directory-meta">
+            <span class="result-counter" id="resultCounter">Đang tải danh sách quán...</span>
+            <button type="button" class="btn btn-ghost btn-sm" id="resetFiltersBtn">Đặt lại bộ lọc</button>
+          </div>
+        </div>
+
+        <!-- Mood & Context Filter (Value-Added #1) -->
+        <div class="mood-bar" aria-label="Lọc theo tâm trạng và hoàn cảnh">
+          <span class="mood-label">Tâm trạng hôm nay:</span>
+          <div class="mood-buttons">
+            <button type="button" class="mood-btn" data-mood="broke">💸 Cuối tháng cạn ví (&le;25k)</button>
+            <button type="button" class="mood-btn" data-mood="hot">🥵 Trời Hà Nội 40°C (Điều hòa)</button>
+            <button type="button" class="mood-btn" data-mood="rush">⚡ Đang vội vào ca 3 (Nhanh)</button>
+            <button type="button" class="mood-btn" data-mood="group">👥 Họp nhóm / Đi đông</button>
+            <button type="button" class="mood-btn" data-mood="late">🌙 Ăn khuya (Mở tối muộn)</button>
+          </div>
+        </div>
+
+        <!-- Multi-tier Smart Filter Panel -->
+        <div class="filter-panel">
+          <div class="filter-group">
+            <label for="searchInput">Tìm theo tên quán / món</label>
+            <input type="search" id="searchInput" placeholder="VD: Bún bò, Nem nướng, Chè...">
+          </div>
+
+          <div class="filter-group">
+            <label for="budgetFilter">Ngân sách</label>
+            <select id="budgetFilter">
+              <option value="all">Tất cả mức giá</option>
+              <option value="under25">Dưới 25k</option>
+              <option value="25to35">25k – 35k</option>
+              <option value="35to50">35k – 50k</option>
+              <option value="over50">Sang chảnh (&gt;50k)</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="areaFilter">Khu vực / Gần trường</label>
+            <select id="areaFilter">
+              <option value="all">Tất cả khu vực</option>
+              <option value="ULIS">Gần ULIS (ĐHNN)</option>
+              <option value="HNUE">Gần HNUE (Sư phạm)</option>
+              <option value="AJC">Gần AJC (Báo chí)</option>
+              <option value="VNU">Gần VNU / ĐHQGHN</option>
+              <option value="TMU">Gần TMU (Thương mại)</option>
+              <option value="Ngõ 130 Xuân Thủy">Ngõ 130 Xuân Thủy</option>
+              <option value="Trần Quốc Hoàn">Phố Trần Quốc Hoàn</option>
+              <option value="Xuân Thủy">Đường Xuân Thủy</option>
+              <option value="Phạm Văn Đồng">Đường Phạm Văn Đồng</option>
+            </select>
+          </div>
+
+          <div class="filter-group">
+            <label for="utilityFilter">Tiện ích &amp; Tiêu chí</label>
+            <select id="utilityFilter">
+              <option value="all">Tất cả tiện ích</option>
+              <option value="co-dieu-hoa">Có điều hòa</option>
+              <option value="phuc-vu-nhanh">Phục vụ nhanh</option>
+              <option value="cho-de-xe-rong">Chỗ để xe rộng</option>
+              <option value="mo-toi-muon">Mở tối muộn</option>
+              <option value="no-cang">Khẩu phần no căng</option>
+              <option value="sach-se">Vệ sinh sạch sẽ</option>
+            </select>
+          </div>
+        </div>
+
+        <!-- Food Cards Grid -->
+        <div class="food-grid" id="foodGrid" aria-live="polite">
+          <!-- Rendered dynamically by js/app.js -->
+        </div>
+
+        <!-- Empty State -->
+        <div class="empty-state" id="emptyState" hidden>
+          <div class="empty-emoji">🥣</div>
+          <h3>Không tìm thấy quán phù hợp với tổ hợp lọc này</h3>
+          <p>Thử nới lỏng mức giá hoặc bấm đặt lại bộ lọc để xem toàn bộ quán quanh ULIS nhé!</p>
+          <button type="button" class="btn btn-primary" id="emptyResetBtn">Xem tất cả quán ăn</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 5. INTERACTIVE WHEEL (VÒNG QUAY NHÂN PHẨM) ================= -->
+    <section class="section section-wheel" id="wheel">
+      <div class="container">
+        <div class="section-header center light">
+          <span class="section-eyebrow eyebrow-light">Interactive Gamification</span>
+          <h2 class="section-title">Vòng Quay Nhân Phẩm — Hôm Nay Ăn Gì?</h2>
+          <p class="section-desc">
+            Chọn ngân sách còn lại trong ví rồi bấm QUAY. Định mệnh sẽ chọn giúp bạn 1 quán ruột + 1 món ngon nhất quanh ULIS!
+          </p>
+        </div>
+
+        <div class="wheel-layout">
+          <div class="wheel-stage">
+            <div class="wheel-budget-picker" role="group" aria-label="Chọn mức giá tối đa cho vòng quay">
+              <button type="button" class="wheel-budget-btn active" data-wheel-max="999">Tất cả ví</button>
+              <button type="button" class="wheel-budget-btn" data-wheel-max="35">Chỉ còn &le; 35k</button>
+              <button type="button" class="wheel-budget-btn" data-wheel-max="50">Tầm &le; 50k</button>
+              <button type="button" class="wheel-budget-btn" data-wheel-max="120">Hôm nay sang chảnh</button>
+            </div>
+
+            <div class="wheel-canvas-wrap">
+              <div class="wheel-pointer" aria-hidden="true">▼</div>
+              <canvas id="wheelCanvas" width="420" height="420" aria-label="Vòng quay chọn quán ăn ngẫu nhiên"></canvas>
+              <button type="button" class="wheel-center-btn" id="spinBtn">QUAY!</button>
+            </div>
+          </div>
+
+          <div class="wheel-result-panel">
+            <div class="wheel-result-card" id="wheelResultCard">
+              <div class="wheel-placeholder" id="wheelPlaceholder">
+                <div class="placeholder-icon">🎲</div>
+                <h3>Sẵn sàng chốt kèo chưa?</h3>
+                <p>Bấm nút <strong>QUAY!</strong> ở giữa vòng quay để hệ thống bốc thăm ngẫu nhiên quán ăn phù hợp ngân sách của bạn.</p>
+                <ul class="wheel-perks">
+                  <li>✅ 100% quán thật từ danh sách đã kiểm chứng</li>
+                  <li>🗺️ Mở chỉ đường Google Maps chỉ bằng 1 chạm</li>
+                  <li>📸 Xuất ảnh thẻ bài 9:16 để khoe lên Story FB/IG</li>
+                </ul>
+              </div>
+
+              <div class="wheel-winner" id="wheelWinner" hidden>
+                <span class="winner-badge">🎉 Vũ trụ đã chọn cho bạn</span>
+                <h3 id="winnerName">Tên quán</h3>
+                <p class="winner-dish" id="winnerDish">Món gợi ý</p>
+                <div class="winner-meta">
+                  <span id="winnerPrice">💰 35k - 55k</span>
+                  <span id="winnerHours">🕒 7h - 23h</span>
+                </div>
+                <p class="winner-address" id="winnerAddress">📍 Địa chỉ</p>
+                <div class="winner-peak" id="winnerPeak">⚠️ Giờ cao điểm</div>
+
+                <div class="winner-actions">
+                  <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent" id="winnerMapBtn">
+                    Chốt kèo này (Mở Google Maps) 🗺️
+                  </a>
+                  <button type="button" class="btn btn-primary" id="shareStoryBtn">
+                    Khoe lên Story 📸
+                  </button>
+                  <button type="button" class="btn btn-ghost" id="spinAgainBtn">
+                    Quay lại lượt khác
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 6. VIDEO & CONTENT HUB (Tiêu chí #4 + Outline #5) ================= -->
+    <section class="section" id="content-hub">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">Video &amp; Cẩm nang thực chiến</span>
+          <h2 class="section-title">Series "Góc Ngõ Ngách" &amp; Thử Thách 30K</h2>
+          <p class="section-desc">
+            Xem nhanh Food Tour thực tế quanh ĐHNN – ĐHQGHN và bỏ túi bản đồ rẽ ngõ để không bao giờ bị lạc.
+          </p>
+        </div>
+
+        <!-- Video Showcase (Tiêu chí #4) -->
+        <div class="video-showcase">
+          <div class="video-frame-wrap">
+            <iframe
+              id="promoVideoFrame"
+              src="https://www.youtube.com/embed/ScMzIvxBSi4?rel=0"
+              title="Video giới thiệu VNU FoodMap - Food Tour quanh ULIS"
+              loading="lazy"
+              allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+              allowfullscreen
+            ></iframe>
+          </div>
+          <div class="video-info">
+            <span class="video-tag">🎬 Video thực tế · The Foodiez</span>
+            <h3>1 ngày ăn sập khu vực ULIS &amp; Xuân Thủy chỉ với 100K!</h3>
+            <p>
+              Cùng team <strong>The Foodiez – Nhóm 88</strong> đột kích ngõ 130 Xuân Thủy, ngõ 215 &amp; 243 Trần Quốc Hoàn để kiểm chứng chất lượng suất ăn, không gian ngồi và mức độ vệ sinh thực tế cho K60.
+            </p>
+            <div class="video-highlights">
+              <span>📍 3 cung đường ẩm thực hot nhất</span>
+              <span>🍜 Review trực diện khẩu phần thật</span>
+              <span>✅ Đạt chuẩn vệ sinh &amp; giá HSSV</span>
+            </div>
+            <a href="#directory" class="btn btn-primary">Khám phá 14 quán trong video →</a>
+          </div>
+        </div>
+
+        <!-- Content Hub Tabs -->
+        <div class="hub-tabs" role="tablist" aria-label="Chuyên mục bài viết">
+          <button type="button" class="hub-tab active" role="tab" aria-selected="true" data-hub-tab="challenge30k">
+            🔥 Thử thách 30K ăn no nê
+          </button>
+          <button type="button" class="hub-tab" role="tab" aria-selected="false" data-hub-tab="alleyGuide">
+            🗺️ Giải mã mê cung ngõ ULIS
+          </button>
+        </div>
+
+        <!-- Tab 1: Thử thách 30K -->
+        <div class="hub-panel active" id="panel-challenge30k" role="tabpanel">
+          <div class="hub-grid">
+            <article class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-price-tag">Chỉ từ 12k – 26k</span>
+                <span class="hub-loc">136 Xuân Thủy</span>
+              </div>
+              <h4>Combo "Chạy ca 3 siêu tốc" tại Bánh mì Vợ Ong Vàng</h4>
+              <p>1 ổ bánh mì bơ mật ong full topping + 1 ly trà đá mát lạnh: chưa đến 30k, lên đồ trong 2 phút, cứu đói chuẩn bài cho dân ULIS/HNUE.</p>
+              <button type="button" class="hub-link-btn" data-open-restaurant="5">Xem chi tiết quán →</button>
+            </article>
+
+            <article class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-price-tag">Chỉ từ 20k – 30k</span>
+                <span class="hub-loc">Ngõ 243 Trần Quốc Hoàn</span>
+              </div>
+              <h4>Combo ăn vặt "No căng" tại Bánh gà Hoàng Anh</h4>
+              <p>3 chiếc bánh gà nóng giòn nhân phô mai + khoai tây lắc: giá lẻ từ 7k cực hời, không gian rộng ngồi tụ tập sau giờ học hết ý.</p>
+              <button type="button" class="hub-link-btn" data-open-restaurant="7">Xem chi tiết quán →</button>
+            </article>
+
+            <article class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-price-tag">Chỉ từ 25k – 35k</span>
+                <span class="hub-loc">Ngõ 215 Trần Quốc Hoàn</span>
+              </div>
+              <h4>Giải nhiệt chiều hè tại Chè Trang ULIS</h4>
+              <p>1 cốc chè thái sầu hoặc chè bưởi đầy ú ụ sát vách trường, phục vụ nhanh gọn — chân ái mỗi khi Hà Nội nắng gắt.</p>
+              <button type="button" class="hub-link-btn" data-open-restaurant="13">Xem chi tiết quán →</button>
+            </article>
+          </div>
+        </div>
+
+        <!-- Tab 2: Giải mã mê cung ngõ -->
+        <div class="hub-panel" id="panel-alleyGuide" role="tabpanel" hidden>
+          <div class="hub-grid">
+            <article class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-price-tag tag-blue">Mê cung #1</span>
+                <span class="hub-loc">Ngõ 130 Xuân Thủy</span>
+              </div>
+              <h4>Bí kíp phá đảo khu tập thể Ngõ 130 Xuân Thủy</h4>
+              <p>Từ cổng ĐHNN đi sang đường Xuân Thủy rẽ vào ngõ 130 → đi thẳng 50m thấy ngay <strong>Bún bò Huế Trang Thu</strong>, rẽ nhánh khu H2 là tới <strong>Nem nướng Cô Lê</strong>, <strong>Bún bò O Huệ</strong> và <strong>Family 99</strong>.</p>
+              <button type="button" class="hub-link-btn" data-filter-area="Ngõ 130 Xuân Thủy">Lọc các quán Ngõ 130 →</button>
+            </article>
+
+            <article class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-price-tag tag-blue">Mê cung #2</span>
+                <span class="hub-loc">Ngõ 215 &amp; 243 Trần Quốc Hoàn</span>
+              </div>
+              <h4>Tọa độ ăn ngon sát KTX Ngoại Ngữ trên Trần Quốc Hoàn</h4>
+              <p>Đi dọc Trần Quốc Hoàn từ phía cổng sau ULIS: ngõ 215 có <strong>Chè Trang</strong> &amp; đồ Hàn <strong>Okitoki</strong>; tiến thêm vài bước là <strong>Bánh mì nướng Lạng Sơn (201)</strong>, <strong>Cơm Đài Loan (229)</strong>, <strong>Bánh gà Hoàng Anh (ngõ 243)</strong>, <strong>Tiệm mỳ Ngọc Linh (251b)</strong> và <strong>Takachi (261)</strong>.</p>
+              <button type="button" class="hub-link-btn" data-filter-area="Trần Quốc Hoàn">Lọc các quán Trần Quốc Hoàn →</button>
+            </article>
+
+            <article class="hub-card">
+              <div class="hub-card-top">
+                <span class="hub-price-tag tag-blue">Mê cung #3</span>
+                <span class="hub-loc">Phạm Văn Đồng &amp; Đầu TQH</span>
+              </div>
+              <h4>Góc tụ tập nhóm đông cuối tuần</h4>
+              <p>Muốn quán rộng điều hòa mát rượi? Ghé ngay <strong>Mì Cay SEOUL (37 Trần Quốc Hoàn)</strong> hoặc chạy thẳng ra <strong>June Donuts (186 Phạm Văn Đồng)</strong> để vừa ăn bánh vừa chạy deadline cùng nhóm.</p>
+              <button type="button" class="hub-link-btn" data-filter-utility="co-dieu-hoa">Lọc quán có điều hòa →</button>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 7. INTERACTIVE MINI-MAP ================= -->
+    <section class="section section-alt" id="interactive-map">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Bản đồ số tương tác</span>
+            <h2 class="section-title">Vị Trí 14 Quán Ăn Quanh ULIS – ĐHQGHN</h2>
+            <p class="section-desc">Bấm vào từng điểm ghim để xem mức giá, giờ cao điểm và mở chỉ đường Google Maps tức thì.</p>
+          </div>
+          <div class="map-legend" aria-label="Chú thích màu giá trên bản đồ">
+            <span class="legend-item"><i class="dot dot-green"></i> Dưới 35k</span>
+            <span class="legend-item"><i class="dot dot-amber"></i> 35k – 55k</span>
+            <span class="legend-item"><i class="dot dot-red"></i> Trên 55k</span>
+            <span class="legend-item"><i class="dot dot-blue"></i> ULIS – ĐHNN</span>
+          </div>
+        </div>
+
+        <div class="leaflet-wrap">
+          <div id="foodLeafletMap" aria-label="Bản đồ tương tác các quán ăn quanh ULIS"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 8. TESTIMONIALS / ĐÁNH GIÁ SINH VIÊN (Tiêu chí #8) ================= -->
+    <section class="section" id="reviews">
+      <div class="container">
+        <div class="section-header">
+          <div>
+            <span class="section-eyebrow">Phản hồi thực tế</span>
+            <h2 class="section-title">Sinh Viên ULIS Nói Gì Về VNU FoodMap?</h2>
+            <p class="section-desc">Đánh giá chân thực từ các bạn sinh viên đã trải nghiệm trang web và chốt quán thành công.</p>
+          </div>
+          <button type="button" class="btn btn-primary" id="toggleReviewFormBtn">✍️ Viết đánh giá của bạn</button>
+        </div>
+
+        <!-- Inline Add Review Form (Saves to Google Sheets Reviews tab) -->
+        <form class="review-form-card" id="reviewForm" hidden>
+          <h3>Chia sẻ trải nghiệm sử dụng VNU FoodMap</h3>
+          <div class="form-row-3">
+            <div class="form-field">
+              <label for="reviewerName">Họ và tên *</label>
+              <input type="text" id="reviewerName" required placeholder="VD: Nguyễn Minh Anh">
+            </div>
+            <div class="form-field">
+              <label for="reviewerCohort">Khóa / Khoa *</label>
+              <input type="text" id="reviewerCohort" required placeholder="VD: K60 - Ngôn ngữ Anh">
+            </div>
+            <div class="form-field">
+              <label for="reviewerRating">Đánh giá *</label>
+              <select id="reviewerRating">
+                <option value="5">⭐⭐⭐⭐⭐ (5/5 - Rất hữu ích)</option>
+                <option value="4">⭐⭐⭐⭐ (4/5 - Hài lòng)</option>
+                <option value="3">⭐⭐⭐ (3/5 - Bình thường)</option>
+              </select>
+            </div>
+          </div>
+          <div class="form-field">
+            <label for="reviewerComment">Cảm nhận của bạn *</label>
+            <textarea id="reviewerComment" rows="3" required placeholder="VNU FoodMap đã giúp bạn tìm quán nhanh hơn như thế nào?"></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-accent">Gửi đánh giá ngay</button>
+            <button type="button" class="btn btn-ghost" id="cancelReviewBtn">Hủy</button>
+          </div>
+        </form>
+
+        <div class="reviews-grid" id="reviewsGrid">
+          <!-- Rendered by js/app.js from Google Sheets + fallback -->
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= 9. COMMUNITY REGISTRATION & HALL OF FAME (Tiêu chí #7) ================= -->
+    <section class="section section-alt" id="community">
+      <div class="container">
+        <div class="section-header center">
+          <span class="section-eyebrow">UGC &amp; Sự kiện cộng đồng</span>
+          <h2 class="section-title">Đăng Ký VNU Food Fair &amp; Mách Quán Săn Voucher</h2>
+          <p class="section-desc">
+            Đăng ký tham gia sự kiện <strong>VNU Food Fair</strong> hoặc đóng góp quán mới / báo quán đổi giá để ghi danh Bảng Vàng và rinh Voucher ăn uống 30k–50k!
+          </p>
+        </div>
+
+        <div class="community-grid">
+          <!-- Left: Dual-Tab Form -->
+          <div class="community-form-card">
+            <div class="form-tabs" role="tablist">
+              <button type="button" class="form-tab active" data-form-mode="register_event">
+                🎟️ Đăng ký VNU Food Fair
+              </button>
+              <button type="button" class="form-tab" data-form-mode="suggest_place">
+                📍 Mách quán / Báo đóng cửa
+              </button>
+            </div>
+
+            <form id="communityForm" novalidate>
+              <input type="hidden" id="formActionType" value="register_event">
+
+              <div class="form-row-2">
+                <div class="form-field">
+                  <label for="userName">Họ và tên *</label>
+                  <input type="text" id="userName" required placeholder="VD: Trần Thu Hà">
+                </div>
+                <div class="form-field">
+                  <label for="userStudentInfo">MSSV / Lớp / Trường *</label>
+                  <input type="text" id="userStudentInfo" required placeholder="VD: 2604xxxx · K60 ULIS">
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="userContact">Email hoặc SĐT (để nhận Voucher) *</label>
+                <input type="text" id="userContact" required placeholder="VD: thuhak60@vnu.edu.vn hoặc 09xx...">
+              </div>
+
+              <!-- Event-specific field -->
+              <div class="form-field" id="eventActivityField">
+                <label for="eventActivity">Hoạt động bạn muốn tham gia</label>
+                <select id="eventActivity">
+                  <option value="Tham gia VNU Food Fair & Nhận Voucher 30K">🎟️ Tham gia VNU Food Fair &amp; Nhận Voucher 30K</option>
+                  <option value="Đăng ký Thử thách 30K cùng The Foodiez">🔥 Đăng ký Thử thách 30K cùng The Foodiez</option>
+                  <option value="Trở thành Cộng tác viên Review quán ULIS">📸 Trở thành CTV Review ẩm thực ULIS</option>
+                </select>
+              </div>
+
+              <!-- Place-suggestion-specific fields -->
+              <div id="suggestPlaceFields" hidden>
+                <div class="form-row-2">
+                  <div class="form-field">
+                    <label for="reportKind">Loại đóng góp</label>
+                    <select id="reportKind">
+                      <option value="suggest_place">✨ Mách quán ruột mới</option>
+                      <option value="report_closed">⚠️ Báo quán đóng cửa / tăng giá</option>
+                    </select>
+                  </div>
+                  <div class="form-field">
+                    <label for="placeName">Tên quán ăn *</label>
+                    <input type="text" id="placeName" placeholder="VD: Cơm rang cô Lan">
+                  </div>
+                </div>
+              </div>
+
+              <div class="form-field">
+                <label for="formDetails" id="formDetailsLabel">Lời nhắn / Món bạn muốn nhóm review thêm</label>
+                <textarea id="formDetails" rows="3" placeholder="VD: Nhóm review thêm quán bún chả khu Phan Văn Trường nhé!"></textarea>
+              </div>
+
+              <button type="submit" class="btn btn-accent btn-full" id="communitySubmitBtn">
+                Xác nhận đăng ký &amp; Nhận Voucher 🚀
+              </button>
+              <p class="form-note">Dữ liệu được lưu trực tiếp vào Google Sheets của The Foodiez – Nhóm 88.</p>
+            </form>
+          </div>
+
+          <!-- Right: Hall of Fame "Thánh Ăn ULIS" -->
+          <aside class="leaderboard-card">
+            <div class="leaderboard-header">
+              <span class="trophy-icon">🏆</span>
+              <div>
+                <h3>Bảng Vàng "Thánh Ăn ULIS"</h3>
+                <p>Top sinh viên đóng góp review chất lượng nhất tháng nhận Voucher 30k–50k</p>
+              </div>
+            </div>
+
+            <ol class="leaderboard-list">
+              <li class="lb-item rank-1">
+                <span class="lb-rank">1</span>
+                <div class="lb-info">
+                  <strong>Nguyễn Hải Yến</strong>
+                  <span>K59 · Khoa Ngôn ngữ &amp; VH Anh</span>
+                </div>
+                <span class="lb-score">12 quán · Voucher 50K</span>
+              </li>
+              <li class="lb-item rank-2">
+                <span class="lb-rank">2</span>
+                <div class="lb-info">
+                  <strong>Phạm Quang Minh</strong>
+                  <span>K60 · Khoa Ngôn ngữ &amp; VH Nhật</span>
+                </div>
+                <span class="lb-score">9 quán · Voucher 40K</span>
+              </li>
+              <li class="lb-item rank-3">
+                <span class="lb-rank">3</span>
+                <div class="lb-info">
+                  <strong>Lê Thảo Vy</strong>
+                  <span>K60 · Khoa Ngôn ngữ &amp; VH Hàn</span>
+                </div>
+                <span class="lb-score">7 quán · Voucher 30K</span>
+              </li>
+              <li class="lb-item">
+                <span class="lb-rank">4</span>
+                <div class="lb-info">
+                  <strong>Đỗ Tuấn Kiệt</strong>
+                  <span>K58 · ĐH Sư phạm (HNUE)</span>
+                </div>
+                <span class="lb-score">5 quán</span>
+              </li>
+            </ol>
+
+            <div class="voucher-box">
+              <strong>🎁 Quà tặng hàng tháng:</strong>
+              <p>Mỗi tháng The Foodiez trao tặng 03 Voucher ăn uống 30k–50k tại các quán đối tác quanh ULIS cho top đóng góp xác thực nhất.</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ================= 10. FOOTER & CONTACT (Tiêu chí #5) ================= -->
+  <footer class="site-footer" id="contact">
+    <div class="container footer-grid">
+      <div class="footer-brand">
+        <a href="#top" class="brand brand-light">
+          <img src="assets/logo.svg" alt="Logo VNU FoodMap" width="42" height="42">
+          <div class="brand-text">
+            <span class="brand-name">VNU <strong>FoodMap</strong></span>
+            <span class="brand-tagline">Chốt đơn trong 3 phút, chuẩn ví sinh viên!</span>
+          </div>
+        </a>
+        <p class="footer-about">
+          Dự án thuộc học phần <strong>CNTT &amp; Truyền thông (FLF 1007)</strong> — Trường Đại học Ngoại ngữ, Đại học Quốc gia Hà Nội (ĐHNN – ĐHQGHN).
+        </p>
+        <p class="footer-team">Thực hiện bởi: <strong>The Foodiez – Nhóm 88</strong></p>
+        <div class="partners-row">
+          <span class="partner-pill">Đoàn Thanh niên ĐHNN</span>
+          <span class="partner-pill">Hội Sinh viên ULIS</span>
+        </div>
+      </div>
+
+      <!-- Multi-channel Contact Info (Tiêu chí #5) -->
+      <div class="footer-col">
+        <h4>Thông tin liên hệ</h4>
+        <ul class="contact-list">
+          <li>
+            <span>📞 Hotline:</span>
+            <a href="tel:0988123488" id="contactPhone">0988 123 488</a>
+          </li>
+          <li>
+            <span>✉️ Email:</span>
+            <a href="mailto:thefoodiez.nhom88@ulis.vnu.edu.vn" id="contactEmail">thefoodiez.nhom88@ulis.vnu.edu.vn</a>
+          </li>
+          <li>
+            <span>📘 Fanpage:</span>
+            <a href="https://facebook.com" target="_blank" rel="noopener noreferrer" id="contactFanpage">fb.com/VNUFoodMap.TheFoodiez</a>
+          </li>
+          <li>
+            <span>📍 Địa chỉ:</span>
+            <span id="contactAddress">Số 2 Phạm Văn Đồng, Cầu Giấy, Hà Nội (Cổng A1 ULIS)</span>
+          </li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h4>Điều hướng nhanh</h4>
+        <ul class="footer-links">
+          <li><a href="#benefits">Lợi ích VNU FoodMap</a></li>
+          <li><a href="#directory">Danh sách 14 quán ruột</a></li>
+          <li><a href="#wheel">Vòng quay nhân phẩm</a></li>
+          <li><a href="#content-hub">Video &amp; Thử thách 30K</a></li>
+          <li><a href="#interactive-map">Bản đồ số tương tác</a></li>
+          <li><a href="#community">Đăng ký VNU Food Fair</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col footer-qr-col">
+        <h4>Quét QR truy cập nhanh</h4>
+        <div class="qr-card">
+          <img
+            src="https://api.qrserver.com/v1/create-qr-code/?size=140x140&data=https://facebook.com/VNUFoodMap.TheFoodiez&color=0B3D91"
+            alt="Mã QR Fanpage VNU FoodMap"
+            width="124"
+            height="124"
+            loading="lazy"
+          >
+          <span>Fanpage &amp; Form phản hồi</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <div class="container footer-bottom-inner">
+        <p>© 2026 VNU FoodMap — The Foodiez (Nhóm 88 · FLF 1007 · ULIS – VNU).</p>
+        <p>Powered by HTML/CSS/JS &amp; Google Sheets Database.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ================= RESTAURANT DETAIL MODAL ================= -->
+  <div class="modal-backdrop" id="restaurantModal" role="dialog" aria-modal="true" aria-labelledby="modalTitle" hidden>
+    <div class="modal-dialog">
+      <button type="button" class="modal-close" id="modalCloseBtn" aria-label="Đóng cửa sổ">✕</button>
+      <div class="modal-cover">
+        <img id="modalImage" src="" alt="">
+        <span class="modal-verified">✓ Đã kiểm chứng bởi The Foodiez</span>
+      </div>
+      <div class="modal-body">
+        <div class="modal-badges" id="modalBadges"></div>
+        <h3 id="modalTitle">Tên quán</h3>
+        <p class="modal-address" id="modalAddress">Địa chỉ</p>
+
+        <div class="modal-info-grid">
+          <div class="info-box">
+            <span class="info-label">💰 Khoảng giá</span>
+            <strong id="modalPrice">-</strong>
+          </div>
+          <div class="info-box">
+            <span class="info-label">🕒 Giờ mở cửa</span>
+            <strong id="modalHours">-</strong>
+          </div>
+          <div class="info-box">
+            <span class="info-label">🧼 Đánh giá vệ sinh</span>
+            <strong id="modalHygiene">-</strong>
+          </div>
+          <div class="info-box">
+            <span class="info-label">🏫 Khu vực gần</span>
+            <strong id="modalAreas">-</strong>
+          </div>
+        </div>
+
+        <div class="modal-highlight-dish">
+          <span>🍽️ Món nên thử:</span>
+          <strong id="modalDish">-</strong>
+        </div>
+
+        <div class="modal-peak-alert" id="modalPeakAlert">
+          <strong>⚠️ Giờ cao điểm (Độ đông đúc):</strong>
+          <span id="modalPeak">-</span>
+        </div>
+
+        <div class="modal-pros-cons">
+          <div class="pros-box">
+            <h4>👍 Điểm mạnh</h4>
+            <p id="modalStrengths">-</p>
+          </div>
+          <div class="cons-box">
+            <h4>⚡ Điểm cần lưu ý</h4>
+            <p id="modalWeaknesses">-</p>
+          </div>
+        </div>
+
+        <div class="modal-footer">
+          <a href="#" target="_blank" rel="noopener noreferrer" class="btn btn-accent btn-full" id="modalMapBtn">
+            Mở chỉ đường trên Google Maps 🗺️
+          </a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Hidden Canvas for Story Share Export -->
+  <canvas id="storyCanvas" width="1080" height="1920" hidden></canvas>
+
+  <!-- Toast Notification -->
+  <div class="toast-container" id="toastContainer" aria-live="polite"></div>
+
+  <!-- Leaflet JS -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
+
+  <!-- App Modules -->
+  <script src="js/config.js"></script>
+  <script src="js/fallback-data.js"></script>
+  <script src="js/sheets-api.js"></script>
+  <script src="js/wheel.js"></script>
+  <script src="js/map.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
