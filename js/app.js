@@ -94,20 +94,27 @@
     });
   }
 
-  function renderBadges(badgesStr) {
+  function renderBadges(badgesStr, compact = false) {
     if (!badgesStr) return '';
-    return badgesStr
+    const list = badgesStr
       .split(',')
       .map(b => b.trim())
-      .filter(Boolean)
-      .map(badge => {
-        let cls = 'award-badge';
-        let icon = '🍚';
-        if (badge.includes('K60')) { cls += ' k60'; icon = '🏆'; }
-        else if (badge.includes('Sạch')) { cls += ' clean'; icon = '🧼'; }
-        return `<span class="${cls}">${icon} ${escapeHtml(badge)}</span>`;
-      })
-      .join('');
+      .filter(Boolean);
+    if (!list.length) return '';
+
+    const visible = compact ? list.slice(0, 1) : list;
+    const html = visible.map(badge => {
+      let cls = 'award-badge';
+      let icon = '🍚';
+      if (badge.includes('K60')) { cls += ' k60'; icon = '🏆'; }
+      else if (badge.includes('Sạch')) { cls += ' clean'; icon = '🧼'; }
+      return `<span class="${cls}">${icon} ${escapeHtml(badge)}</span>`;
+    }).join('');
+
+    if (compact && list.length > 1) {
+      return html + `<span class="award-badge k60" title="${escapeHtml(list.slice(1).join(', '))}">+${list.length - 1}</span>`;
+    }
+    return html;
   }
 
   function renderFoodGrid() {
@@ -137,10 +144,10 @@
           <span class="price-badge">${escapeHtml(item.price_range)}</span>
         </div>
         <div class="food-card-body">
-          <div class="badge-row">${renderBadges(item.badges)}</div>
-          <h3 class="food-card-title">${escapeHtml(item.name)}</h3>
+          <div class="badge-row">${renderBadges(item.badges, true)}</div>
+          <h3 class="food-card-title" title="${escapeHtml(item.name)}">${escapeHtml(item.name)}</h3>
           <div class="food-card-meta">
-            <span>📍 ${escapeHtml(item.address)}</span>
+            <span title="${escapeHtml(item.address)}">📍 ${escapeHtml(item.address)}</span>
             <span>🏫 Gần: <strong>${escapeHtml(item.areas)}</strong> · 🕒 ${escapeHtml(item.open_hours)}</span>
           </div>
           <div class="peak-pill">⚠️ Cao điểm: ${escapeHtml(item.peak_hours || 'Chưa cập nhật')}</div>
