@@ -300,9 +300,23 @@
           </div>
         </div>
 
-        <!-- Food Cards Grid -->
-        <div class="food-grid" id="foodGrid" aria-live="polite">
-          <!-- Rendered dynamically by js/app.js -->
+        <!-- Food Cards Horizontal Carousel (Max 4 cards visible on desktop) -->
+        <div class="food-carousel-wrap" id="foodCarouselWrap">
+          <button type="button" class="carousel-arrow carousel-prev" id="foodPrevBtn" aria-label="Xem các quán trước" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="15 18 9 12 15 6"></polyline>
+            </svg>
+          </button>
+
+          <div class="food-grid" id="foodGrid" aria-live="polite">
+            <!-- Rendered dynamically by js/app.js -->
+          </div>
+
+          <button type="button" class="carousel-arrow carousel-next" id="foodNextBtn" aria-label="Xem thêm các quán tiếp theo" hidden>
+            <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+              <polyline points="9 18 15 12 9 6"></polyline>
+            </svg>
+          </button>
         </div>
 
         <!-- Empty State -->

@@ -124,6 +124,7 @@
     if (!list.length) {
       grid.innerHTML = '';
       if (empty) empty.hidden = false;
+      updateCarouselArrows();
       return;
     }
 
@@ -155,6 +156,36 @@
         </div>
       </article>
     `).join('');
+
+    grid.scrollLeft = 0;
+    requestAnimationFrame(updateCarouselArrows);
+  }
+
+  // ================= HORIZONTAL CAROUSEL ARROWS =================
+  function updateCarouselArrows() {
+    const grid = document.getElementById('foodGrid');
+    const prevBtn = document.getElementById('foodPrevBtn');
+    const nextBtn = document.getElementById('foodNextBtn');
+    if (!grid || !prevBtn || !nextBtn) return;
+
+    const hasOverflow = grid.scrollWidth > grid.clientWidth + 6;
+    if (!hasOverflow) {
+      prevBtn.hidden = true;
+      nextBtn.hidden = true;
+      return;
+    }
+
+    prevBtn.hidden = grid.scrollLeft <= 8;
+    nextBtn.hidden = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 8;
+  }
+
+  function scrollFoodCarousel(direction) {
+    const grid = document.getElementById('foodGrid');
+    if (!grid) return;
+    const firstCard = grid.querySelector('.food-card');
+    const cardStep = firstCard ? (firstCard.offsetWidth + 18) : 280;
+    const step = window.innerWidth >= 960 ? cardStep * 2 : cardStep;
+    grid.scrollBy({ left: direction * step, behavior: 'smooth' });
   }
 
   // ================= DETAIL MODAL =================
@@ -325,6 +356,17 @@
 
     document.getElementById('resetFiltersBtn').addEventListener('click', resetAllFilters);
     document.getElementById('emptyResetBtn').addEventListener('click', resetAllFilters);
+
+    // Carousel Arrows & Scroll Sync
+    const foodGridEl = document.getElementById('foodGrid');
+    const prevBtn = document.getElementById('foodPrevBtn');
+    const nextBtn = document.getElementById('foodNextBtn');
+    if (foodGridEl) {
+      foodGridEl.addEventListener('scroll', updateCarouselArrows, { passive: true });
+    }
+    if (prevBtn) prevBtn.addEventListener('click', () => scrollFoodCarousel(-1));
+    if (nextBtn) nextBtn.addEventListener('click', () => scrollFoodCarousel(1));
+    window.addEventListener('resize', updateCarouselArrows);
 
     // Delegated clicks for modal & content hub quick links
     document.addEventListener('click', e => {

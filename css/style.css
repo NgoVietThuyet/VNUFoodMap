@@ -789,13 +789,29 @@ button, input, select, textarea {
   border-color: var(--primary);
 }
 
+.food-carousel-wrap {
+  position: relative;
+}
+
 .food-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 22px;
+  display: flex;
+  flex-wrap: nowrap;
+  gap: 18px;
+  overflow-x: auto;
+  scroll-behavior: smooth;
+  scroll-snap-type: x mandatory;
+  padding: 6px 2px 14px;
+  scrollbar-width: none;
+  -ms-overflow-style: none;
+}
+
+.food-grid::-webkit-scrollbar {
+  display: none;
 }
 
 .food-card {
+  flex: 0 0 84%;
+  scroll-snap-align: start;
   background: #FFFFFF;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
@@ -813,9 +829,47 @@ button, input, select, textarea {
 
 .food-card-media {
   position: relative;
-  height: 196px;
+  height: 170px;
   background: #E2E8F0;
   overflow: hidden;
+}
+
+.carousel-arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 15;
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  border: 2px solid var(--primary);
+  background: rgba(255, 255, 255, 0.96);
+  color: var(--primary);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  cursor: pointer;
+  box-shadow: 0 8px 22px rgba(11, 61, 145, 0.22);
+  transition: background-color var(--transition), color var(--transition), transform var(--transition), box-shadow var(--transition);
+}
+
+.carousel-arrow[hidden] {
+  display: none;
+}
+
+.carousel-arrow:hover {
+  background: var(--primary);
+  color: #FFFFFF;
+  transform: translateY(-50%) scale(1.06);
+  box-shadow: 0 10px 26px rgba(11, 61, 145, 0.34);
+}
+
+.carousel-prev {
+  left: 8px;
+}
+
+.carousel-next {
+  right: 8px;
 }
 
 .food-card-media img {
@@ -856,11 +910,11 @@ button, input, select, textarea {
 }
 
 .food-card-body {
-  padding: 18px;
+  padding: 15px;
   display: flex;
   flex-direction: column;
   flex: 1;
-  gap: 10px;
+  gap: 8px;
 }
 
 .badge-row {
@@ -927,10 +981,15 @@ button, input, select, textarea {
 
 .food-card-actions {
   margin-top: auto;
-  padding-top: 10px;
+  padding-top: 8px;
   display: grid;
   grid-template-columns: 1fr auto;
-  gap: 8px;
+  gap: 6px;
+}
+
+.food-card-actions .btn-sm {
+  padding: 8px 11px;
+  font-size: 0.82rem;
 }
 
 .empty-state {
@@ -1902,10 +1961,13 @@ button, input, select, textarea {
   }
 
   .benefits-grid,
-  .food-grid,
   .hub-grid,
   .reviews-grid {
     grid-template-columns: repeat(2, 1fr);
+  }
+
+  .food-card {
+    flex: 0 0 calc((100% - 18px) / 2);
   }
 
   .filter-panel {
@@ -1959,10 +2021,21 @@ button, input, select, textarea {
     grid-template-columns: 1.4fr 1fr 1fr 1fr;
   }
 
-  .food-grid,
   .hub-grid,
   .reviews-grid {
     grid-template-columns: repeat(3, 1fr);
+  }
+
+  .food-card {
+    flex: 0 0 calc((100% - 54px) / 4);
+  }
+
+  .carousel-prev {
+    left: -18px;
+  }
+
+  .carousel-next {
+    right: -18px;
   }
 
   .wheel-layout {
